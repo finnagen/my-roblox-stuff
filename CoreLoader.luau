@@ -1,13 +1,14 @@
 --// SERVICES \\--
 local RunService = game:GetService("RunService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ServerScriptService = game:GetService("ServerScriptService")
 
 --// MODULE \\--
 local CoreLoader = {}
 
 --// STATIC VARIABLES \\--
 local CONFIG = {
-	Debug = true, -- controls misc. debugs like load time
+	Debug = false, -- controls misc. debugs like load time
 	
 	DebugFails = true, -- debug modules failing, independent from Debug
 	DebugTimeout = true, -- debug modules timeouting, independent from Debug
@@ -209,7 +210,9 @@ local function loadBatch(modules: {ModuleScript}?, async: boolean)
 	if modules == nil then
 		return
 	end
-
+	
+	modules = typeof(modules) == 'Instance' and modules:GetDescendants() or modules
+	
 	local id = os.clock()
 	local loaded = {}
 
