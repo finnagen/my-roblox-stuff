@@ -27,6 +27,7 @@ local CONFIG = {
 }
 
 local CORE_SERVER_MODULES: Instance? = nil -- root instance for core server modules, loaded on default
+local CORE_SHARED_MODULES: Instance? = nil -- root instance for core modules that do not require a specific context, loaded when .LoadShared() is called
 local CORE_CLIENT_MODULES: Instance? = nil -- root instance for core client modules, loaded on default
 
 --// DYNAMIC VARIABLES \\--
@@ -313,6 +314,22 @@ end
 
 function CoreLoader.LoadBatch(modules: {ModuleScript}?): {}
 	return loadBatch(modules, false)
+end
+
+function CoreLoader.LoadSharedAsync()
+	if CORE_SHARED_MODULES == nil then
+		return
+	end
+	
+	return loadBatch(CORE_SHARED_MODULES:GetDescendants(), true)
+end
+
+function CoreLoader.LoadShared()
+	if CORE_SHARED_MODULES == nil then
+		return
+	end
+
+	return loadBatch(CORE_SHARED_MODULES:GetDescendants(), false)
 end
 
 return CoreLoader
